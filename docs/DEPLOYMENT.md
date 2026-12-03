@@ -15,12 +15,12 @@ The steps below use Bash on the server. Host Node.js is optional: the Docker set
 
 ## 1. Get the Docker image and Compose file
 
-For a fresh evaluation install, run these commands on the machine that will host Ding. This example uses the published release candidate `v0.1.0-rc.2`. The checkout supplies the matching Compose file and the image supplies the compiled application.
+For a fresh evaluation install, run these commands on the machine that will host Ding. This example uses the published release candidate `v0.1.0-rc.3`. The checkout supplies the matching Compose file and the image supplies the compiled application.
 
 ```sh
-git clone --branch v0.1.0-rc.2 https://github.com/UncleTeslim/ding.git
+git clone --branch v0.1.0-rc.3 https://github.com/UncleTeslim/ding.git
 cd ding
-docker pull ghcr.io/uncleteslim/ding:0.1.0-rc.2
+docker pull ghcr.io/uncleteslim/ding:0.1.0-rc.3
 ```
 
 <a id="build-the-current-source"></a>
@@ -36,13 +36,13 @@ From the `ding` folder, **run one of the following commands**. Pick the shell wh
 ### Linux or macOS terminal (Bash)
 
 ```bash
-docker run --rm -it --user "$(id -u):$(id -g)" --mount "type=bind,source=$PWD,target=/setup" --workdir /setup --entrypoint node ghcr.io/uncleteslim/ding:0.1.0-rc.2 /app/scripts/setup.mjs
+docker run --rm -it --user "$(id -u):$(id -g)" --mount "type=bind,source=$PWD,target=/setup" --workdir /setup --entrypoint node ghcr.io/uncleteslim/ding:0.1.0-rc.3 /app/scripts/setup.mjs
 ```
 
 ### Windows PowerShell
 
 ```powershell
-docker run --rm -it --mount "type=bind,source=${PWD},target=/setup" --workdir /setup --entrypoint node ghcr.io/uncleteslim/ding:0.1.0-rc.2 /app/scripts/setup.mjs
+docker run --rm -it --mount "type=bind,source=${PWD},target=/setup" --workdir /setup --entrypoint node ghcr.io/uncleteslim/ding:0.1.0-rc.3 /app/scripts/setup.mjs
 ```
 
 Both commands start a temporary setup container. Enter an admin username, a strong password and the public HTTPS origin where you will open Ding, such as `https://updates.example.com`. Type the password in a private terminal because the prompt displays it.
@@ -52,7 +52,7 @@ When setup finishes, the container exits and your configuration is in `.env` bes
 **If you pulled the published image**, open the generated `.env` in a text editor and add this line so Compose starts the same image:
 
 ```dotenv
-DING_IMAGE='ghcr.io/uncleteslim/ding:0.1.0-rc.2'
+DING_IMAGE='ghcr.io/uncleteslim/ding:0.1.0-rc.3'
 ```
 
 If you built `ding:local`, Compose already uses that name by default. Keep the other generated values and their quotes, back up the file privately, and continue to step 3.
